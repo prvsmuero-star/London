@@ -41,5 +41,7 @@ function revisionPlan(c,plan){
  const v=validate({...old,vocabulary,quizzes,comprehension:plan.ci.map(i=>old.comprehension[i])});
  const keys={vocab:['word','meaning','reverse'].flatMap(kind=>plan.vi.map(i=>awardKey(c,kind,i))),sentence:c.keys.sentence,arrange:c.keys.arrange,quiz:plan.qi.map(i=>awardKey(c,'quiz',i)),comprehension:plan.ci.map(i=>awardKey(c,'comprehension',i))};if(!validMapping(v.keys,keys))throw Error('문항 ID 오류');return {...v,keys,revision:1};
 }
-g.LondonContent={validMapping,awardKey,revisionPlan,stages,legacy,validate,maxima,scores,total,ref,label,catalog,teacherCatalog,getContent,directory,correction,sameKeys};
+function assignedBooks(cls){return Array.isArray(cls?.bookNames)?cls.bookNames:[legacy.book];}
+function assigned(cls,c){return assignedBooks(cls).includes(c.book);}
+g.LondonContent={assignedBooks,assigned,validMapping,awardKey,revisionPlan,stages,legacy,validate,maxima,scores,total,ref,label,catalog,teacherCatalog,getContent,directory,correction,sameKeys};
 })(globalThis);
