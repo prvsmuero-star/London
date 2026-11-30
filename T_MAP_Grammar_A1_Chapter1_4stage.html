@@ -1,0 +1,978 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T-MAP Grammar A-1 Chapter 1</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f9;color:#17283d;font-family:system-ui,sans-serif;line-height:1.55}main{max-width:720px;margin:auto;padding:16px}header{background:#183953;color:white;padding:18px;border-radius:16px;margin-bottom:12px}h1{font-size:21px;margin:4px 0}h2{font-size:19px;margin:0 0 12px}small,.muted{color:#597084;font-size:13px}header small{color:#c7ddec}.nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}button{cursor:pointer;font:inherit;color:inherit;min-height:44px;background:#fff;border:1px solid #bccbda;border-radius:10px;padding:9px 13px;touch-action:manipulation}button:disabled{opacity:.45;cursor:default}button.primary,.nav .active{background:#175b9f;color:white;border-color:#175b9f}.nav button{flex:1;min-width:95px;font-size:13px;padding:8px 3px}.panel{background:#fff;border:1px solid #d7e0e9;border-radius:16px;padding:19px;margin-bottom:10px} .prompt{font-size:23px;font-weight:650;overflow-wrap:anywhere;margin:16px 0}.choice{display:block;width:100%;text-align:left;font-size:19px;margin:9px 0}.ok{color:#167a4a}.wrong{color:#b92430}.kr{color:#2165a4;font-size:16px}.line{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.fill{flex:1}.bar{height:7px;background:#e3eaf1;border-radius:8px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:#21845c}textarea,input{width:100%;font:inherit;font-size:20px;border:1px solid #8ba2b8;border-radius:10px;padding:12px;margin:8px 0;color:#17283d;background:#fff}textarea{min-height:94px;resize:vertical}.rule{background:#edf5ff;border-radius:12px;padding:12px;margin:10px 0}.example{padding:10px 0;border-bottom:1px solid #e4ebf1}.chips button{font-size:16px;background:#f4f8fc}.selected{min-height:60px;padding:10px;border:1px dashed #90a7be;border-radius:10px;margin:8px 0}.foot{font-size:12px;color:#597084}button.good{border-color:#16824c;background:#e3f6eb;color:#125c39}button.bad{border-color:#c43b43;background:#ffeded;color:#a61e29}.big{font-size:23px}.feedback{min-height:30px;margin-top:12px}.feedback p{margin:6px 0}.next{width:100%;margin-top:10px}.note{font-size:13px;color:#51667a} @media(max-width:400px){main{padding:10px}.panel{padding:14px}.prompt{font-size:21px}}
+</style></head><body><main><header><small>T-MAP STARTER · GRAMMAR A-1</small><h1>Chapter 1. be동사의 현재시제</h1><small>본교재 + Grammar Workbook · 4단계 독립 테스트판</small></header><div id="nav" class="nav"></div><div id="app" class="panel"></div><div class="line"><span id="storage" class="foot fill">이 기기에 학습 상태 저장 · 학생 계정과 연결되지 않음</span><button id="reset" style="font-size:12px">전체 초기화</button></div></main><script>
+const DATA={
+  "vocab": [
+    [
+      "pilot",
+      "비행기 조종사"
+    ],
+    [
+      "be kind to",
+      "~에게 친절하다"
+    ],
+    [
+      "soccer player",
+      "축구 선수"
+    ],
+    [
+      "library",
+      "도서관"
+    ],
+    [
+      "hungry",
+      "배고픈"
+    ],
+    [
+      "expensive",
+      "비싼"
+    ],
+    [
+      "gym",
+      "체육관"
+    ],
+    [
+      "dentist",
+      "치과의사"
+    ],
+    [
+      "pool",
+      "수영장"
+    ],
+    [
+      "museum",
+      "박물관"
+    ],
+    [
+      "furry",
+      "털이 많은"
+    ],
+    [
+      "backpack",
+      "배낭, 책가방"
+    ],
+    [
+      "designer",
+      "디자이너"
+    ],
+    [
+      "thirsty",
+      "목마른"
+    ],
+    [
+      "handsome",
+      "잘생긴"
+    ],
+    [
+      "comfortable",
+      "편안한"
+    ],
+    [
+      "polite",
+      "예의 바른"
+    ],
+    [
+      "collect stamps",
+      "우표를 모으다"
+    ],
+    [
+      "honest",
+      "정직한"
+    ],
+    [
+      "empty",
+      "비어 있는"
+    ],
+    [
+      "one of",
+      "~ 중 하나"
+    ],
+    [
+      "wrong",
+      "틀린"
+    ],
+    [
+      "brand new",
+      "완전히 새로운"
+    ],
+    [
+      "actress",
+      "여배우"
+    ],
+    [
+      "playful",
+      "장난기 많은"
+    ],
+    [
+      "close friend",
+      "친한 친구"
+    ],
+    [
+      "be fond of",
+      "~을 좋아하다"
+    ],
+    [
+      "computer programmer",
+      "컴퓨터 프로그래머"
+    ],
+    [
+      "fresh",
+      "신선한"
+    ],
+    [
+      "be afraid of",
+      "~을 두려워하다"
+    ]
+  ],
+  "concepts": [
+    [
+      "be동사의 의미",
+      "~이다 / ~에 있다",
+      "신분, 상태, 위치를 나타냅니다.",
+      [
+        [
+          "I am a pilot.",
+          "나는 비행기 조종사이다."
+        ],
+        [
+          "He is in his room.",
+          "그는 그의 방에 있다."
+        ]
+      ]
+    ],
+    [
+      "주어에 따른 be동사",
+      "I + am / He, She, It + is / You, We, They + are",
+      "단수 주어에는 is, 복수 주어에는 are를 씁니다.",
+      [
+        [
+          "The player is tall.",
+          "그 선수는 키가 크다."
+        ],
+        [
+          "Two dogs are on the sofa.",
+          "두 마리의 개가 소파 위에 있다."
+        ]
+      ]
+    ],
+    [
+      "부정문",
+      "주어 + be동사 + not",
+      "be동사 뒤에 not을 붙입니다.",
+      [
+        [
+          "I am not a student.",
+          "나는 학생이 아니다."
+        ],
+        [
+          "They are not soccer players.",
+          "그들은 축구 선수가 아니다."
+        ]
+      ]
+    ],
+    [
+      "주어와 be동사의 줄임형",
+      "I’m / You’re / We’re / They’re / He’s / She’s / It’s",
+      "주어와 be동사를 줄여 쓸 수 있습니다.",
+      [
+        [
+          "I'm Jack's father.",
+          "나는 Jack의 아버지이다."
+        ],
+        [
+          "They're in the library.",
+          "그들은 도서관에 있다."
+        ]
+      ]
+    ],
+    [
+      "be동사와 not의 줄임형",
+      "is not → isn't / are not → aren't",
+      "am not은 amn’t로 줄이지 않습니다.",
+      [
+        [
+          "We aren't hungry.",
+          "우리는 배고프지 않다."
+        ],
+        [
+          "It isn't expensive.",
+          "그것은 비싸지 않다."
+        ],
+        [
+          "I am not in the gym.",
+          "나는 체육관에 있지 않다."
+        ]
+      ]
+    ]
+  ],
+  "quiz": [
+    {
+      "prompt": "I ___ a singer.",
+      "answers": [
+        "am"
+      ],
+      "choices": [
+        "am",
+        "is"
+      ],
+      "full": "I am a singer.",
+      "kr": "나는 가수이다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "She ___ a dentist.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "She is a dentist.",
+      "kr": "그녀는 치과의사이다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "Kevin ___ in the pool.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "Kevin is in the pool.",
+      "kr": "Kevin은 수영장에 있다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "James and I ___ friends.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "am"
+      ],
+      "full": "James and I are friends.",
+      "kr": "James와 나는 친구이다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "We ___ in the museum.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "is"
+      ],
+      "full": "We are in the museum.",
+      "kr": "우리는 박물관에 있다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "These kittens ___ small and furry.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "is"
+      ],
+      "full": "These kittens are small and furry.",
+      "kr": "이 새끼 고양이들은 작고 털이 많다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "It ___ my backpack.",
+      "answers": [
+        "isn't"
+      ],
+      "choices": [
+        "isn't",
+        "aren't"
+      ],
+      "full": "It isn't my backpack.",
+      "kr": "그것은 내 책가방이 아니다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "This book ___ expensive.",
+      "answers": [
+        "isn't"
+      ],
+      "choices": [
+        "isn't",
+        "aren't"
+      ],
+      "full": "This book isn't expensive.",
+      "kr": "이 책은 비싸지 않다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "They ___ busy.",
+      "answers": [
+        "aren't"
+      ],
+      "choices": [
+        "aren't",
+        "isn't"
+      ],
+      "full": "They aren't busy.",
+      "kr": "그들은 바쁘지 않다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "My children ___ in the car.",
+      "answers": [
+        "aren't"
+      ],
+      "choices": [
+        "aren't",
+        "isn't"
+      ],
+      "full": "My children aren't in the car.",
+      "kr": "내 아이들은 차 안에 있지 않다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "I am a designer. → ___ a designer.",
+      "answers": [
+        "I'm"
+      ],
+      "choices": [
+        "I'm",
+        "I's",
+        "I'm not"
+      ],
+      "full": "I'm a designer.",
+      "kr": "나는 디자이너이다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "She is beautiful. → ___ beautiful.",
+      "answers": [
+        "She's"
+      ],
+      "choices": [
+        "She's",
+        "She're",
+        "She'm"
+      ],
+      "full": "She's beautiful.",
+      "kr": "그녀는 아름답다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "We are very hungry. → ___ very hungry.",
+      "answers": [
+        "We're"
+      ],
+      "choices": [
+        "We're",
+        "We's",
+        "We'm"
+      ],
+      "full": "We're very hungry.",
+      "kr": "우리는 매우 배고프다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "It is not her camera. → It ___ her camera.",
+      "answers": [
+        "isn't"
+      ],
+      "choices": [
+        "isn't",
+        "aren't",
+        "am not"
+      ],
+      "full": "It isn't her camera.",
+      "kr": "그것은 그녀의 카메라가 아니다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "They are not my teachers. → They ___ my teachers.",
+      "answers": [
+        "aren't"
+      ],
+      "choices": [
+        "aren't",
+        "isn't",
+        "am not"
+      ],
+      "full": "They aren't my teachers.",
+      "kr": "그들은 나의 선생님들이 아니다.",
+      "source": "본교재 개념확인 p.12"
+    },
+    {
+      "prompt": "He ___ not sick today.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "He is not sick today.",
+      "kr": "그는 오늘 아프지 않다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "I ___ not thirsty.",
+      "answers": [
+        "am"
+      ],
+      "choices": [
+        "am",
+        "is"
+      ],
+      "full": "I am not thirsty.",
+      "kr": "나는 목마르지 않다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "It ___ not Saturday today.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "It is not Saturday today.",
+      "kr": "오늘은 토요일이 아니다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "We ___ not from Korea.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "is"
+      ],
+      "full": "We are not from Korea.",
+      "kr": "우리는 한국 출신이 아니다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "They ___ not big trees.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "is"
+      ],
+      "full": "They are not big trees.",
+      "kr": "그것들은 큰 나무들이 아니다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "My father ___ a dentist.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "My father is a dentist.",
+      "kr": "나의 아버지는 치과의사이다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "They ___ in the hospital.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "is"
+      ],
+      "full": "They are in the hospital.",
+      "kr": "그들은 병원에 있다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "The computer ___ in her room.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "The computer is in her room.",
+      "kr": "컴퓨터는 그녀의 방에 있다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "He ___ a smart boy.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "He is a smart boy.",
+      "kr": "그는 똑똑한 소년이다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "The red car ___ expensive.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "The red car is expensive.",
+      "kr": "그 빨간 차는 비싸다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "The game ___ boring.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "The game is boring.",
+      "kr": "그 게임은 지루하다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "Andy and Eric ___ tall.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "is"
+      ],
+      "full": "Andy and Eric are tall.",
+      "kr": "Andy와 Eric은 키가 크다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "Your shirts ___ dirty.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "is"
+      ],
+      "full": "Your shirts are dirty.",
+      "kr": "네 셔츠들은 더럽다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "My children ___ at the beach.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "is"
+      ],
+      "full": "My children are at the beach.",
+      "kr": "내 아이들은 해변에 있다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "We ___ students.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "is"
+      ],
+      "full": "We are students.",
+      "kr": "우리는 학생이다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "You ___ hungry.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "is"
+      ],
+      "full": "You are hungry.",
+      "kr": "너는 배고프다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "This candy ___ sweet.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "This candy is sweet.",
+      "kr": "이 사탕은 달다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "He ___ very handsome.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "He is very handsome.",
+      "kr": "그는 매우 잘생겼다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "My parents ___ in the living room.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "is"
+      ],
+      "full": "My parents are in the living room.",
+      "kr": "나의 부모님은 거실에 계신다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "These boots ___ comfortable.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "is"
+      ],
+      "full": "These boots are comfortable.",
+      "kr": "이 부츠들은 편안하다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "The quiz ___ not difficult.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "The quiz is not difficult.",
+      "kr": "그 퀴즈는 어렵지 않다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "Big trees ___ in the forest.",
+      "answers": [
+        "are"
+      ],
+      "choices": [
+        "are",
+        "is"
+      ],
+      "full": "Big trees are in the forest.",
+      "kr": "큰 나무들이 숲에 있다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "Andrew ___ always polite.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "Andrew is always polite.",
+      "kr": "Andrew는 항상 예의 바르다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "They are not honest. → They ___ honest.",
+      "answers": [
+        "aren't"
+      ],
+      "choices": [
+        "aren't",
+        "isn't",
+        "am not"
+      ],
+      "full": "They aren't honest.",
+      "kr": "그들은 정직하지 않다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    },
+    {
+      "prompt": "The office ___ empty.",
+      "answers": [
+        "is"
+      ],
+      "choices": [
+        "is",
+        "are"
+      ],
+      "full": "The office is empty.",
+      "kr": "사무실은 비어 있다.",
+      "source": "본교재 실력향상 p.13~14 변환"
+    }
+  ],
+  "arrangement": [
+    {
+      "kr": "나는 비행기 조종사이다.",
+      "prompt": "나는 비행기 조종사이다.",
+      "full": "I am a pilot.",
+      "answers": [
+        "I am a pilot."
+      ],
+      "chunks": [
+        "I",
+        "am",
+        "a",
+        "pilot"
+      ],
+      "source": "T-MAP 본교재 · p.11 예문"
+    },
+    {
+      "kr": "나는 학생이 아니다.",
+      "prompt": "나는 학생이 아니다.",
+      "full": "I am not a student.",
+      "answers": [
+        "I am not a student."
+      ],
+      "chunks": [
+        "I",
+        "am",
+        "not",
+        "a",
+        "student"
+      ],
+      "source": "T-MAP 본교재 · p.11 예문"
+    },
+    {
+      "kr": "당신은 저에게 친절하시군요.",
+      "prompt": "당신은 저에게 친절하시군요.",
+      "full": "You are kind to me.",
+      "answers": [
+        "You are kind to me."
+      ],
+      "chunks": [
+        "You",
+        "are",
+        "kind",
+        "to",
+        "me"
+      ],
+      "source": "T-MAP 본교재 · p.11 예문"
+    },
+    {
+      "kr": "그들은 축구 선수가 아니다.",
+      "prompt": "그들은 축구 선수가 아니다.",
+      "full": "They are not soccer players.",
+      "answers": [
+        "They are not soccer players."
+      ],
+      "chunks": [
+        "They",
+        "are",
+        "not",
+        "soccer",
+        "players"
+      ],
+      "source": "T-MAP 본교재 · p.11 예문"
+    },
+    {
+      "kr": "그는 그의 방에 있다.",
+      "prompt": "그는 그의 방에 있다.",
+      "full": "He is in his room.",
+      "answers": [
+        "He is in his room."
+      ],
+      "chunks": [
+        "He",
+        "is",
+        "in",
+        "his",
+        "room"
+      ],
+      "source": "T-MAP 본교재 · p.11 예문"
+    },
+    {
+      "kr": "그것은 나의 책이 아니다.",
+      "prompt": "그것은 나의 책이 아니다.",
+      "full": "It is not my book.",
+      "answers": [
+        "It is not my book."
+      ],
+      "chunks": [
+        "It",
+        "is",
+        "not",
+        "my",
+        "book"
+      ],
+      "source": "T-MAP 본교재 · p.11 예문"
+    },
+    {
+      "kr": "그 선수는 키가 크다.",
+      "prompt": "그 선수는 키가 크다.",
+      "full": "The player is tall.",
+      "answers": [
+        "The player is tall."
+      ],
+      "chunks": [
+        "The",
+        "player",
+        "is",
+        "tall"
+      ],
+      "source": "T-MAP 본교재 · p.11 예문"
+    },
+    {
+      "kr": "두 마리의 개가 소파 위에 있다.",
+      "prompt": "두 마리의 개가 소파 위에 있다.",
+      "full": "Two dogs are on the sofa.",
+      "answers": [
+        "Two dogs are on the sofa."
+      ],
+      "chunks": [
+        "Two",
+        "dogs",
+        "are",
+        "on",
+        "the",
+        "sofa"
+      ],
+      "source": "T-MAP 본교재 · p.11 예문"
+    },
+    {
+      "kr": "나는 Jack의 아버지이다.",
+      "prompt": "나는 Jack의 아버지이다.",
+      "full": "I'm Jack's father.",
+      "answers": [
+        "I'm Jack's father."
+      ],
+      "chunks": [
+        "I'm",
+        "Jack's",
+        "father"
+      ],
+      "source": "T-MAP 본교재 · p.11 예문"
+    },
+    {
+      "kr": "그들은 도서관에 있다.",
+      "prompt": "그들은 도서관에 있다.",
+      "full": "They're in the library.",
+      "answers": [
+        "They're in the library."
+      ],
+      "chunks": [
+        "They're",
+        "in",
+        "the",
+        "library"
+      ],
+      "source": "T-MAP 본교재 · p.11 예문"
+    },
+    {
+      "kr": "우리는 배고프지 않다.",
+      "prompt": "우리는 배고프지 않다.",
+      "full": "We aren't hungry.",
+      "answers": [
+        "We aren't hungry."
+      ],
+      "chunks": [
+        "We",
+        "aren't",
+        "hungry"
+      ],
+      "source": "T-MAP 본교재 · p.11 예문"
+    },
+    {
+      "kr": "그것은 비싸지 않다.",
+      "prompt": "그것은 비싸지 않다.",
+      "full": "It isn't expensive.",
+      "answers": [
+        "It isn't expensive."
+      ],
+      "chunks": [
+        "It",
+        "isn't",
+        "expensive"
+      ],
+      "source": "T-MAP 본교재 · p.11 예문"
+    },
+    {
+      "kr": "나는 체육관에 있지 않다.",
+      "prompt": "나는 체육관에 있지 않다.",
+      "full": "I am not in the gym.",
+      "answers": [
+        "I am not in the gym."
+      ],
+      "chunks": [
+        "I",
+        "am",
+        "not",
+        "in",
+        "the",
+        "gym"
+      ],
+      "source": "T-MAP 본교재 · p.11 예문"
+    }
+  ]
+};
+const $=id=>document.getElementById(id), app=$('app'), nav=$('nav');
+const key='tmap-grammar-a1-ch1-preview-v2', names=['단어 학습','문법 개념','개념확인','문장 배열'];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).trim().toLowerCase().replace(/[‘’]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vocabQuestions=dir=>DATA.vocab.map((w,i)=>({prompt:w[dir],answers:[w[1-dir]],choices:[w[1-dir],...shuffle(DATA.vocab.filter((_,j)=>j!==i)).slice(0,2).map(x=>x[1-dir])],full:w[0],kr:w[1],audio:w[0]}));
+const concepts=DATA.concepts.map((c,i)=>({title:c[0],rule:c[1],desc:c[2],ex:c[3],prompt:['I ___ a pilot.','Two dogs ___ on the sofa.','They ___ soccer players.','They are in the library. → ___ in the library.','It is not expensive. → It ___ expensive.'][i],answers:[['am','are','are not',"They're","isn't"][i]],choices:[['am','is','are'],['am','is','are'],['is not','not are','are not'],["They's","They're","They'm"],["isn't","aren't","am not"]][i]}));
+const sets=[vocabQuestions(0),vocabQuestions(1),concepts,DATA.quiz,DATA.arrangement];
+const stageOf=[0,0,1,2,3], subnames=['영어 → 한글','한글 → 영어','핵심 개념','객관식','문장 배열'];
+let state={sub:0,rounds:{}};try{const s=JSON.parse(localStorage.getItem(key));if(s&&s.rounds&&Number.isInteger(s.sub)&&s.sub>=0&&s.sub<sets.length)state=s}catch{}
+let feedback='',locked=false,wrongThis=false,chosen=[],draft='',choices=[],chips=[],generation=0;
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('storage').textContent='이 브라우저에서는 진행 상태 저장을 사용할 수 없습니다.'}}
+function shuffledDifferent(a, signature=x=>String(x)){const b=shuffle(a);if(b.length>1&&b.every((x,i)=>signature(x)===signature(a[i]))){const j=b.findIndex(x=>signature(x)!==signature(b[0]));if(j>0)[b[0],b[j]]=[b[j],b[0]]}return b}
+function round(s=state.sub){if(!state.rounds[s])state.rounds[s]={queue:s<2||s===4?shuffledDifferent(sets[s].map((_,i)=>i)):sets[s].map((_,i)=>i),pos:0,passed:[],retry:[],n:1,done:false};return state.rounds[s]}
+function complete(stage){return stageOf.every((k,s)=>k!==stage||state.rounds[s]?.done)}
+function say(s,rate=1){try{if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=rate;speechSynthesis.speak(u)}}catch{}}
+function resetQuestion(){generation++;feedback='';locked=false;wrongThis=false;chosen=[];draft='';choices=[];chips=[];if('speechSynthesis'in window)speechSynthesis.cancel()}
+function goto(s){resetQuestion();state.sub=s;save();render()}
+function btn(t,fn,cls='',parent=app){const b=document.createElement('button');b.textContent=t;b.className=cls;b.addEventListener('click',fn);parent.append(b);return b}
+function element(tag,text,cls='',parent=app){const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e}
+function line(parent=app,cls='line'){return element('div','',cls,parent)}
+function advance(){if(!locked)return;const r=round(),id=r.queue[r.pos];if(wrongThis){if(!r.retry.includes(id))r.retry.push(id)}else if(!r.passed.includes(id))r.passed.push(id);r.pos++;if(r.pos>=r.queue.length){if(r.retry.length){r.queue=shuffle(r.retry);r.retry=[];r.pos=0;r.n++}else r.done=true}resetQuestion();save();render()}
+function answer(value,control){if(locked)return;const r=round(),q=sets[state.sub][r.queue[r.pos]],correct=q.answers.some(x=>norm(x)===norm(value));if(!correct){wrongThis=true;if(!r.retry.includes(r.queue[r.pos]))r.retry.push(r.queue[r.pos]);save();feedback='틀렸습니다. 다시 풀어 보세요.';if(control)control.classList.add('bad');showFeedback(false,q);return}locked=true;feedback='정답입니다!';if(control)control.classList.add('good');showFeedback(true,q);if(q.full||q.audio)say(q.audio||q.full);if(state.sub<4){const g=generation;setTimeout(()=>{if(g===generation&&locked)advance()},2200)}}
+function showFeedback(ok,q){const f=$('feedback');f.replaceChildren();element('p',feedback,ok?'ok':'wrong',f);if(ok){if(q.full)element('p',q.full,'',f);if(q.kr)element('p',q.kr,'kr',f);btn('다음 문제 →',advance,'primary next',f);app.querySelectorAll('.answercontrol').forEach(b=>b.disabled=true)}}
+function render(){nav.replaceChildren();names.forEach((n,k)=>{const s=stageOf.findIndex((v,j)=>v===k&&!state.rounds[j]?.done),b=btn(`${k+1}. ${n}${complete(k)?' ✓':''}`,()=>goto(s<0?stageOf.indexOf(k):s),stageOf[state.sub]===k?'active':'',nav)});app.replaceChildren();const r=round(),s=state.sub,total=sets[s].length;save();element('h2',`${stageOf[s]+1}단계 · ${subnames[s]}`);if(r.done){element('h2','학습 완료!','ok');element('p',`${total}개 모두 첫 시도 정답 처리 완료.`);if(s<sets.length-1)btn('다음 학습 →',()=>goto(s+1),'primary next');else element('p',names.every((_,k)=>complete(k))?'Chapter 1의 모든 학습을 마쳤습니다.':'문장 배열 학습을 마쳤습니다. 나머지 단계는 상단에서 확인할 수 있습니다.');btn('이 학습 다시 풀기',()=>{delete state.rounds[s];goto(s)},'next');return}element('div',`정답 완료 ${r.passed.length}/${total} · ${r.n===1?'첫 학습':'오답 복습 '+(r.n-1)+'회'} · ${r.pos+1}/${r.queue.length}`,'muted');const bar=element('div','','bar');const i=element('i','', '',bar);i.style.width=(100*r.passed.length/total)+'%';const q=sets[s][r.queue[r.pos]];
+if(s===2){const rule=element('div','','rule');element('h2',q.title,'',rule);element('strong',q.rule,'',rule);element('p',q.desc,'',rule);q.ex.forEach(([en,kr])=>{const x=element('div','','example');element('strong',en,'',x);element('div',kr,'kr',x);btn('🔊 예문 듣기',()=>say(en),'',x)})}
+if(q.source)element('div',q.source,'muted');element('div',q.prompt,'prompt');if(s===0)btn('🔊 단어 듣기',()=>say(q.audio));if(q.choices){if(!choices.length)choices=shuffle(q.choices);choices.forEach(x=>btn(x,()=>{},'choice answercontrol')); // bind choices
+app.querySelectorAll('.choice').forEach((b,j)=>b.onclick=()=>answer(choices[j],b));}
+else if(s===4){
+  element('p','한글 해석에 맞게 필요한 단어를 모두 눌러 문장을 완성하세요.','note');
+  if(!chips.length)chips=shuffledDifferent(q.chunks.map((v,i)=>({v,i})),x=>x.v.toLowerCase());
+  const out=element('div','','selected line');out.id='arranged';out.setAttribute('aria-label','작성 중인 문장');
+  const c=line(app,'line chips');c.id='wordbank';
+  const tools=line();const reset=btn('다시 배열',()=>{chosen=[];refresh();$('feedback').replaceChildren()},'answercontrol',tools);
+  const check=btn('정답 확인',()=>{if(chosen.length===q.chunks.length)answer(chosen.map(id=>q.chunks[id]).join(' '))},'primary next answercontrol');
+  const refresh=()=>{out.replaceChildren();if(!chosen.length)element('span','아래 단어를 순서대로 누르세요.','muted',out);chosen.forEach(id=>btn(q.chunks[id],()=>{if(!locked){chosen=chosen.filter(x=>x!==id);refresh();$('feedback').replaceChildren()}},'answercontrol',out));c.replaceChildren();chips.forEach(x=>{const b=btn(x.v,()=>{if(!locked&&!chosen.includes(x.i)){chosen.push(x.i);refresh();$('feedback').replaceChildren()}},'answercontrol',c);b.disabled=chosen.includes(x.i)||locked});check.disabled=chosen.length!==q.chunks.length||locked;reset.disabled=!chosen.length||locked};refresh();}
+const f=element('div','','feedback');f.id='feedback';if(s===2){element('p','예문을 듣고 따라 읽은 다음 확인 문제를 풀어 보세요.','note')}
+} $('reset').onclick=()=>{if(confirm('이 기기의 Chapter 1 학습 상태를 모두 초기화할까요?')){state={sub:0,rounds:{}};goto(0)}};render();
+</script></body></html>
