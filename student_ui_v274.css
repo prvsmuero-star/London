@@ -1,0 +1,67 @@
+/* v2.7.3 student-only visual system. Existing state and scoring are untouched. */
+:root{--ui-bg:#f3f7f5;--ui-ink:#182c25;--ui-primary:#175b46;--ui-deep:#173d35;--ui-muted:#60736c;--ui-line:#d7e5df;--ui-soft:#eaf4ef;--ui-ok:#146340;--ui-bad:#a52d30;--ui-blue:#235f9c}
+body.studentLesson,body.studentHub{background:var(--ui-bg);color:var(--ui-ink);font:16px/1.55 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+.studentLesson main,.studentHub main{max-width:640px;margin:auto;padding:12px 16px 40px}
+.studentLesson .lessonTop{max-width:640px!important;margin:auto;padding:12px 16px 0!important;display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.studentLesson .lessonTop a{color:var(--ui-primary);font-weight:650;text-decoration:none;font-size:14px;padding:8px 0}
+.studentLesson #areaWho,.studentLesson #studentIdentity{font-size:13px;color:var(--ui-muted);margin:0;overflow-wrap:anywhere}
+.studentLesson .lessonTop #syncStatus{flex-basis:100%;margin:0}
+.studentLesson header,.studentHub header{background:var(--ui-deep);border-radius:16px;color:white;padding:16px 18px;margin:0 0 12px;overflow-wrap:anywhere}
+.studentLesson header small,.studentHub header small{color:#d2e6df;opacity:1;font-size:12px;font-weight:650;letter-spacing:.02em}
+.studentLesson header h1,.studentHub header h1{font-size:22px;line-height:1.35;margin:5px 0;font-weight:750}
+.studentLesson header .sub,.studentLesson header p{font-size:14px;color:#e1eee8;opacity:1;margin:3px 0 0}
+.studentLesson .panel,.studentHub .panel{background:white;border:1px solid var(--ui-line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:none;min-width:0;overflow-wrap:anywhere}
+.studentLesson #previewShell{border:0;background:none;padding:0;margin:0 0 12px}
+.studentLesson .studentScore,.studentLesson .scoreLine{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#e4f2e9;border:1px solid #bddccc;border-radius:14px;padding:12px 16px;margin:0 0 12px;color:#174f34}
+.studentLesson .studentScore span,.studentLesson .scoreLine span{font-size:14px;font-weight:650}
+.studentLesson .studentScore strong,.studentLesson .scoreLine strong{font-size:36px;line-height:1.15;font-weight:850;font-variant-numeric:tabular-nums;color:#174f34;letter-spacing:-.02em}
+.studentLesson .scoreLine .scoreSecondary{flex:0 0 100%;font-weight:500;font-size:12px;color:#4d6c5b;text-align:right}
+.studentLesson button,.studentLesson select,.studentHub button,.studentHub select{font-family:inherit;border-radius:11px;min-height:44px;touch-action:manipulation;max-width:100%;color:var(--ui-ink)}
+.studentLesson button{border:1px solid #c8d9d1;background:white;font-weight:600;line-height:1.4}
+.studentLesson button.primary,.studentLesson button.play,.studentLesson .nav button.active,.studentLesson nav button.active,.studentLesson .previewNav button.active,.studentLesson #modePanel button.primary,.studentHub a.primary{background:var(--ui-primary);color:white;border-color:var(--ui-primary)}
+.studentLesson button.soft{background:var(--ui-soft);color:var(--ui-deep);border-color:var(--ui-line)}
+.studentLesson button.mic,.studentLesson #recBtn{background:#a95522;color:white;border-color:#a95522}
+.studentLesson button:focus-visible,.studentLesson a:focus-visible,.studentLesson select:focus-visible{outline:3px solid #83b9a7;outline-offset:2px}
+.studentLesson #nav,.studentLesson #modePanel .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.studentLesson #nav button,.studentLesson #modePanel .controls button{grid-column:auto!important;min-width:0;min-height:52px;font-size:13px;padding:8px 5px;margin:0;white-space:normal;overflow-wrap:anywhere;text-align:center;background:white;border-color:var(--ui-line)}
+.studentLesson #nav button.active,.studentLesson #modePanel button.primary{background:var(--ui-primary);color:white;border-color:var(--ui-primary)}
+
+.studentLesson #modePanel{border:0;background:none;margin:12px 0;padding:0}
+.studentLesson #stageSequence,.studentLesson #modePanel>p{display:none}
+.studentLesson #modePanel .controls{margin:0}
+.studentLesson #chapterPanel{padding:10px 12px}
+.studentLesson #chapterPanel>strong,.studentLesson #chapterPanel>p{display:none}
+.studentLesson #contentPick{margin:0!important;padding:10px!important;border-color:var(--ui-line);font-size:14px!important}
+.studentLesson .previewNav{gap:7px;margin:8px 0 12px}
+.studentLesson .previewNav button{min-height:40px;font-size:13px;padding:8px 5px}
+.studentLesson h2{font-size:19px;line-height:1.45;margin:10px 0 12px;color:var(--ui-ink)}
+.studentLesson .muted,.studentLesson .note,.studentLesson .foot,.studentLesson small,.studentLesson .status,.studentLesson #quizCount{font-size:13px;color:var(--ui-muted)}
+.studentLesson .row{gap:8px;flex-wrap:wrap}
+.studentLesson .progress,.studentLesson[data-area="g"] .bar,.studentHub .bar{height:7px;background:#e4ede8;border-radius:8px;overflow:hidden;margin:12px 0}
+.studentLesson .progress>.bar,.studentLesson[data-area="g"] .bar i,.studentHub .bar i{display:block;background:#33876a;height:100%;margin:0;border-radius:8px}
+.studentLesson .prompt,.studentLesson .sentence,.studentLesson .pronword,.studentLesson #quizPrompt,.studentLesson #quizQuestion{font-size:24px;line-height:1.5;font-weight:700;overflow-wrap:anywhere}
+.studentLesson .large,.studentLesson .dictation,.studentLesson #quizPassage,.studentLesson #vocabExample{font-size:21px;line-height:1.65;overflow-wrap:anywhere}
+.studentLesson .choice,.studentLesson #quizChoices button{width:100%;text-align:left;font-size:18px;line-height:1.5;min-height:50px;padding:11px 13px;border:1px solid #c8d9d1;border-radius:11px;background:white;color:var(--ui-ink);overflow-wrap:anywhere}
+.studentLesson .choices,.studentLesson #quizChoices{display:grid;gap:8px;margin:12px 0}
+.studentLesson .choices .choice{margin:0}
+.studentLesson button.good,.studentLesson button.right,.studentLesson #quizChoices button.correct{background:#dff2e6;border:1px solid #39835e;color:#125c39}
+.studentLesson button.bad,.studentLesson button.wrong,.studentLesson #quizChoices button.wrong{background:#fff0ef;border:1px solid #c45757;color:#96292c}
+.studentLesson .result,.studentLesson .answer,.studentLesson .msg,.studentLesson .rule,.studentLesson .audio{background:#f1f6f3;border-radius:11px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+.studentLesson .kr,.studentLesson .pronkr,.studentLesson #quizTranslation,.studentLesson #quizChoices small,.studentLesson .wordmeaning,.studentLesson .dict-page{color:var(--ui-blue)}
+.studentLesson .dict-page,.studentLesson .wordmeaning{background:#edf4fa;border-color:#c4d9eb;border-radius:11px}
+.studentLesson .bank button,.studentLesson .built button,.studentLesson .chips button,.studentLesson .chip{border:1px solid #c8d9d1;border-radius:10px;background:#f5f9f7;font-size:20px;padding:9px 12px}
+.studentLesson .built,.studentLesson .selected{border-color:#a9c4b5;border-radius:11px}
+.studentLesson .speed button{min-height:36px;font-size:13px}.studentLesson .speed .active{background:#d8eee1;border-color:#75a990;color:#174f34}
+.studentLesson .wordhint.selected{background:#dceaff;color:#1558a0}
+.studentHub .area{border-left:1px solid var(--ui-line)}.studentHub .area h2{font-size:20px;margin:0 0 4px}.studentHub .area .btn{display:block;width:100%;text-align:center;margin-top:12px}.studentHub .largeScore{font-size:36px;line-height:1.2}
+.studentLesson [hidden],.studentHub [hidden]{display:none!important}
+@media(max-width:450px){.studentLesson main,.studentHub main{padding:10px 12px 32px}.studentLesson .lessonTop{padding:10px 12px 0!important}.studentLesson #nav,.studentLesson #modePanel .controls{grid-template-columns:repeat(2,minmax(0,1fr))}.studentLesson .panel,.studentHub .panel{padding:14px}.studentLesson .prompt,.studentLesson .sentence,.studentLesson .pronword,.studentLesson #quizPrompt{font-size:22px}.studentLesson .studentScore strong,.studentLesson .scoreLine strong{font-size:34px}}
+
+/* Completed stages keep their full fill even when selected for review. */
+.studentLesson #nav button.done,.studentLesson #modePanel .controls button.done{background:#d3edb6;color:#234817;border:2px solid #94be72;font-weight:750}
+.studentLesson #nav button.done.active,.studentLesson #modePanel .controls button.done.primary{background:#d3edb6;color:#234817;border:2px solid #175b46;box-shadow:inset 0 0 0 1px #175b46}
+
+/* v2.7.4: whole-button status fill, independent of external stylesheet */
+body.studentLesson #nav > button.done,body.studentLesson #modePanel .controls > button.done{background:#b9e58e!important;color:#193b12!important;border:2px solid #78a64c!important;font-weight:750!important;opacity:1!important}
+body.studentLesson #nav > button.done.active,body.studentLesson #modePanel .controls > button.done.primary{background:#b9e58e!important;color:#193b12!important;border:2px solid #175b46!important;box-shadow:inset 0 0 0 1px #175b46!important}
+body.studentHub .area a.btn.areaDone{background:#b9e58e!important;color:#193b12!important;border:2px solid #78a64c!important;font-weight:750!important}
