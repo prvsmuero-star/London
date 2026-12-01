@@ -3,7 +3,7 @@ export const BOOK='T-MAP Starter Basic A-1', TEACHER='0fxLQmx4YEPXygI8zmqhdlKZW4
 export const labels={vocab:'단어 학습',sentence:'문장 읽기',arrange:'문장 배열',quiz:'빈칸 채우기',comprehension:'내용 이해'};
 export const grammar=['단어 학습','문법 핵심 개념','개념확인','문장 배열','실력향상'],listening=['단어 학습','핵심 회화 표현','듣고 문장 배열','실전 듣기평가','빈칸 받아쓰기'];
 export const $=id=>document.getElementById(id), assigned=cl=>Array.isArray(cl.bookNames)?cl.bookNames:['Not All Londoners Wear Hats'];
-export const stageAvailable=(c,a)=>c.book===BOOK&&[1,2,3].includes(c.number)&&(a==='g'||(a==='l'&&c.number===1));
+export const stageAvailable=(c,a)=>c.book===BOOK&&[1,2,3].includes(c.number)&&(a==='g'||a==='l');
 export const url=(page,params={})=>page+'?'+new URLSearchParams({...params,...(sync?{sync:'1'}:{})});
 export const stamp=t=>t?.toDate?new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(t.toDate()):'';
 export function el(tag,text,parent,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;if(parent)parent.append(n);return n;}

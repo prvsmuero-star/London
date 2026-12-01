@@ -1,4 +1,4 @@
-import {BOOK,sync,$,el,link,url,connect,catalog,allowed,stageAvailable,localKey,localDone,remember,remoteDone,createStage,stamp} from './tmap_v20_common.js';
+import {BOOK,sync,$,el,link,url,connect,catalog,allowed,stageAvailable,localKey,localDone,remember,remoteDone,createStage,stamp} from './tmap_v20_common.js?v=21';
 const area=document.body.dataset.area;let ctx,c,remote={},pending=false;
 function notice(t,error=false){$('syncStatus').textContent=t;$('syncStatus').className=error?'err':'muted'}
 async function push(){if(!sync||!ctx||!c||pending)return;pending=true;$('retrySync').disabled=true;try{for(const i of Object.keys(localDone(ctx.uid,c.id,area))){if(!['1','2','3','4','5'].includes(i)||remote[area+i])continue;await createStage(ctx,c,area+i);remote[area+i]=true}notice('완료 기록 서버 저장 확인');}catch(e){notice('서버 저장 실패 · 기기 기록은 유지됩니다. '+(e.code||e.message),true);}finally{pending=false;$('retrySync').disabled=false;}}
