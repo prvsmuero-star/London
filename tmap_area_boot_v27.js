@@ -23,11 +23,11 @@ async function push(){
 try{
  ctx=await connect('student');const id=new URLSearchParams(location.search).get('chapter');c=(await catalog(ctx)).find(v=>v.id===id);
  if(!allowed(ctx,c)||!stageAvailable(c,area))throw Error('배정되지 않았거나 준비되지 않은 학습 영역입니다.');
- $('backHub').href=url('tmap_hub_v27.html',{chapter:id,v:'272'});$('areaWho').textContent=ctx.profile.name+' · '+ctx.classData.name;$('lessonBook').textContent=c.book+' · '+(area==='g'?'문법':'듣기');
+ $('backHub').href=url('tmap_hub_v27.html',{chapter:id,v:'273'});$('areaWho').textContent=ctx.profile.name+' · '+ctx.classData.name;$('lessonBook').textContent=c.book+' · '+(area==='g'?'문법':'듣기');
  const material=await loadMaterial(ctx,c,area);accepted=new Set(areaKeys(c,area));window.tmapCtx={number:c.number,title:c.title,key:localKey(ctx.uid,id,area)+':state:v26',material:material?material.data:null};if(material&&area==='l')window.tmapCtx.listeningData=listeningData(material.data);
  window.tmapAward=(sub,i)=>{const k=area+sub+':'+i;if(!accepted.has(k)||!scoreWeight(k))return;volatile.add(k);try{localStorage.setItem(scoreKey(),JSON.stringify(localScore()))}catch{}scoreUI();clearTimeout(scoreTimer);scoreTimer=setTimeout(push,250);};
  scoreUI();
- window.tmapRemoteDone=i=>!!remote[area+i];
+ window.tmapRemoteDone=i=>!!(remote[area+i]||localDone(ctx.uid,id,area)[i]);
  window.tmapStageDone=i=>{if(!Number.isInteger(i)||!valid(i))return;remember(ctx.uid,id,area,i);if(!remote[area+i]&&!pending)void push();};
  $('retrySync').onclick=push;notice('완료 기록 및 점수 서버 확인 중…');
  try{remote=await remoteDone(ctx,id);remoteOK=true;}catch(e){notice('서버 조회 실패 · 기기 학습은 가능합니다. '+(e.code||e.message),true);}
