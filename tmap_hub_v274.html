@@ -3,7 +3,7 @@ body.studentLesson #nav > button.done,body.studentLesson #modePanel .controls > 
 body.studentLesson #nav > button.done.active,body.studentLesson #modePanel .controls > button.done.primary{background:#b9e58e!important;color:#193b12!important;border:2px solid #175b46!important;box-shadow:inset 0 0 0 1px #175b46!important}
 body.studentHub .area a.btn.areaDone{background:#b9e58e!important;color:#193b12!important;border:2px solid #78a64c!important;font-weight:750!important}
 </style></head><body class="studentHub"><main><header><small>ENGLISH LEARNING</small><h1>통합 영어 학습</h1><p id="who">로그인 확인 중…</p></header><div class="row"><a class="btn" id="homeLink" href="london_v274.html">학생 홈 / 순위</a></div><section class="panel" id="choose" hidden><label for="book">교재</label><select id="book"></select><label for="chapter">챕터</label><select id="chapter"></select><div class="row"><h2 id="title"></h2><button id="refresh">새로고침</button></div><div id="areas"></div></section><p id="status" role="status"></p><footer>교재별 통합 순위는 학생 홈에서 확인하세요.</footer></main><script type="module">
-import {BOOK,sync,labels,grammar,listening,$,el,link,url,connect,catalog,allowed,localDone,remoteDone,readingDone,stageAvailable,stamp,scoreRecord} from './tmap_common_v27.js';
+import {BOOK,sync,labels,grammar,listening,$,el,link,url,connect,catalog,allowed,localDone,remoteDone,readingDone,stageAvailable,stamp,scoreRecord} from './tmap_common_v27.js?v=28';
 import {hasReading} from './tmap_material_v27.js';
 import {areaScore} from './tmap_score_v27.js';
 let ctx,contents=[],generation=0;const status=t=>$('status').textContent=t;

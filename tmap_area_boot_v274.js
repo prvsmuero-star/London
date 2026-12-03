@@ -1,5 +1,5 @@
 import {loadMaterial,areaKeys,listeningData} from './tmap_material_v27.js';
-import {BOOK,sync,$,link,url,connect,catalog,allowed,stageAvailable,localKey,localDone,remember,remoteDone,createStage,stamp,scoreRecord,appendScore} from './tmap_common_v27.js';
+import {BOOK,sync,$,link,url,connect,catalog,allowed,stageAvailable,localKey,localDone,remember,remoteDone,createStage,stamp,scoreRecord,appendScore} from './tmap_common_v27.js?v=28';
 import {areaScore,scoreWeight} from './tmap_score_v27.js';
 const area=document.body.dataset.area;let accepted=new Set();let scoreRemote=[],scoreOK=false,volatile=new Set(),scoreTimer=null;
 const scoreKey=()=>`tmap-v26:${ctx.uid}:${c.id}:${area}:earned`;
